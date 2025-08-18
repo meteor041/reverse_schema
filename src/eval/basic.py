@@ -6,7 +6,7 @@ import torch
 import torch.nn as nn
 import numpy as np
 from tqdm import tqdm
-os.environ["CUDA_VISIBLE_DEVICES"] = "1"
+os.environ["CUDA_VISIBLE_DEVICES"] = "2,3"
 
 import argparse
 import atexit
@@ -35,7 +35,7 @@ model_path = args.model_path
 num_pre_Q = 1
 
 sampling_params = SamplingParams(n=num_pre_Q, temperature=0.4, max_tokens=2048)
-vllm_gen = LLM(model=model_path, gpu_memory_utilization=0.9)
+vllm_gen = LLM(model=model_path, gpu_memory_utilization=0.9, dtype="float16")
 tokenizer = AutoTokenizer.from_pretrained(model_path)
 
 system_prompt = """
